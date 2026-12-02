@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import AOS from "aos";
@@ -24,7 +25,6 @@ const ExploreItems = () => {
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
-        console.log(data);
         if (!ignore) setItems(data);
       })
       .catch(() => {
@@ -112,15 +112,15 @@ const ExploreItems = () => {
                       <button>Buy Now</button>
                       <div className="nft__item_share">
                         <h4>Share</h4>
-                        <a href="" target="_blank" rel="noreferrer">
+                        <button type="button" aria-label="Share on Facebook">
                           <i className="fa fa-facebook fa-lg"></i>
-                        </a>
-                        <a href="" target="_blank" rel="noreferrer">
+                        </button>
+                        <button type="button" aria-label="Share on Twitter">
                           <i className="fa fa-twitter fa-lg"></i>
-                        </a>
-                        <a href="">
+                        </button>
+                        <button type="button" aria-label="Share by email">
                           <i className="fa fa-envelope fa-lg"></i>
-                        </a>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -149,17 +149,14 @@ const ExploreItems = () => {
 
       {!loading && !error && visible < items.length && (
         <div className="col-md-12 text-center">
-          <Link
-            to=""
+          <button
+            type="button"
             id="loadmore"
             className="btn-main lead"
-            onClick={(e) => {
-              e.preventDefault();
-              setVisible((count) => count + 4);
-            }}
+            onClick={() => setVisible((count) => count + 4)}
           >
             Load more
-          </Link>
+          </button>
         </div>
       )}
     </>

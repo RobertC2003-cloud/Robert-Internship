@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -13,24 +14,30 @@ const AuthorItems = ({ nftCollection = [], authorImage }) => {
                   <img className="lazy" src={authorImage} alt="" />
                   <i className="fa fa-check"></i>
                 </div>
+
                 <div className="nft__item_wrap">
                   <div className="nft__item_extra">
                     <div className="nft__item_buttons">
                       <button>Buy Now</button>
+
                       <div className="nft__item_share">
                         <h4>Share</h4>
-                        <a href="" target="_blank" rel="noreferrer">
+
+                        <button type="button" aria-label="Share on Facebook">
                           <i className="fa fa-facebook fa-lg"></i>
-                        </a>
-                        <a href="" target="_blank" rel="noreferrer">
+                        </button>
+
+                        <button type="button" aria-label="Share on Twitter">
                           <i className="fa fa-twitter fa-lg"></i>
-                        </a>
-                        <a href="">
+                        </button>
+
+                        <button type="button" aria-label="Share by email">
                           <i className="fa fa-envelope fa-lg"></i>
-                        </a>
+                        </button>
                       </div>
                     </div>
                   </div>
+
                   <Link to={`/item-details/${nft.nftId}`}>
                     <img
                       src={nft.nftImage}
@@ -39,11 +46,14 @@ const AuthorItems = ({ nftCollection = [], authorImage }) => {
                     />
                   </Link>
                 </div>
+
                 <div className="nft__item_info">
                   <Link to={`/item-details/${nft.nftId}`}>
                     <h4>{nft.title}</h4>
                   </Link>
+
                   <div className="nft__item_price">{nft.price} ETH</div>
+
                   <div className="nft__item_like">
                     <i className="fa fa-heart"></i>
                     <span>{nft.likes}</span>
