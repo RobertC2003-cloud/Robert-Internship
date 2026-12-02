@@ -1,9 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import NFT from "../../images/nft.png";
 import backgroundImage from "../../images/bg-shape-1.jpg";
 import { Link } from "react-router-dom";
+import AOS from "aos";
 
 const Landing = () => {
+  useEffect(() => {
+    AOS.refreshHard();
+  }, []);
+
   return (
     <section
       id="section-hero"
@@ -15,7 +20,7 @@ const Landing = () => {
       <div className="v-center">
         <div className="container">
           <div className="row align-items-center">
-            <div className="col-md-6">
+            <div className="col-md-6" data-aos="fade-right">
               <div className="spacer-single"></div>
               <h6>
                 <span className="text-uppercase id-color-2">
@@ -36,7 +41,13 @@ const Landing = () => {
               <div className="mb-sm-30"></div>
             </div>
             <div className="col-md-6 xs-hide">
-              <img src={NFT} className="lazy img-fluid" alt="" />
+              <img
+                src={NFT}
+                className="lazy img-fluid"
+                alt=""
+                data-aos="fade-left"
+                data-aos-delay="200"
+              />
             </div>
           </div>
         </div>

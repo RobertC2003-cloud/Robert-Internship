@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import AOS from "aos";
 import Countdown from "../Countdown";
 
 const API =
@@ -38,9 +39,13 @@ const ExploreItems = () => {
     };
   }, [filter]);
 
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [loading, visible, items]);
+
   return (
     <>
-      <div>
+      <div data-aos="fade-up">
         <select
           id="filter-items"
           value={filter}
@@ -83,11 +88,13 @@ const ExploreItems = () => {
               </div>
             </div>
           ))
-        : items.slice(0, visible).map((item) => (
+        : items.slice(0, visible).map((item, index) => (
             <div
               key={item.id}
               className="d-item col-lg-3 col-md-6 col-sm-6 col-xs-12"
               style={{ display: "block", backgroundSize: "cover" }}
+              data-aos="fade-up"
+              data-aos-delay={(index % 4) * 100}
             >
               <div className="nft__item">
                 <div className="author_list_pp">
